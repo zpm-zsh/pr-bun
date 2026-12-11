@@ -8,8 +8,7 @@
   "async": true,
   "requires": {
     "plugins": [
-      "zpm-zsh/colors",
-      "zpm-zsh/helpers"
+      "zpm-zsh/colors"
     ],
     "commands": [
       "bun"

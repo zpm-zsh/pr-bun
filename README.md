@@ -1,6 +1,6 @@
 # Plugin for ZSH who display Bun info
 
-Plugin creates a global variable `pr_bun` with the Bun version, shown inside a project that has `bun.lock`, `bun.lockb` or `bunfig.toml` in the current or a parent directory. The version (`bun --version`) is cached per directory and bun binary.
+Plugin creates a global variable `pr_bun` with the Bun version, shown inside a project that has `bun.lock`, `bun.lockb` or `bunfig.toml` in the current or a parent directory. The version (`bun --version`) is cached per project root and bun binary; the segment is hidden when bun prints no version.
 
 ### Example
 
@@ -18,7 +18,7 @@ Set these before the prompt is drawn; they are read on every prompt.
 
 ## Installation
 
-This plugin depends on [helpers](https://github.com/zpm-zsh/helpers) and [colors](https://github.com/zpm-zsh/colors).
+This plugin depends on [colors](https://github.com/zpm-zsh/colors).
 
 ### If you use my [ZPM](https://github.com/zpm-zsh/zpm)
 

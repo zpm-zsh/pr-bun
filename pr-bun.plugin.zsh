@@ -5,10 +5,7 @@
 
 : ${PR_BUN_SYMBOL:=''}
 
-if (( $+functions[zpm] )); then
-  zpm load zpm-zsh/colors
-  zpm load zpm-zsh/helpers
-fi
+if (( $+functions[zpm] )); then zpm load zpm-zsh/colors; fi
 
 typeset -g pr_bun=''
 typeset -g _pr_bun_key=''
@@ -18,14 +15,25 @@ function _pr_bun() {
   pr_bun=''
 
   (( $+commands[bun] )) || return 0
-  is-recursive-exist bun.lock bun.lockb bunfig.toml || return 0
+  # Project root: nearest directory up the tree holding a marker file.
+  local root=$PWD found='' m
+  while true; do
+    for m in bun.lock bun.lockb bunfig.toml; do
+      [[ -e $root/$m ]] && { found=1; break 2 }
+    done
+    [[ $root == / ]] && break
+    root=${root:h}
+  done
+  [[ -n $found ]] || return 0
 
-  # The version is looked up again only when the directory or the bun binary changes.
-  local key="$PWD|${commands[bun]}"
+  # The version is looked up again only when the project root or the bun binary changes.
+  local key="$root|${commands[bun]}"
   if [[ $key != "$_pr_bun_key" ]]; then
-    _pr_bun_version=$(command bun --version)
+    _pr_bun_version=$(command bun --version 2>/dev/null)
     _pr_bun_key=$key
   fi
+
+  [[ -n $_pr_bun_version ]] || return 0
 
   pr_bun=" %{${c[yellow]}${c[bold]}%}${PR_BUN_SYMBOL//\%/%%}%{${c[reset]}%} %{${c[yellow]}${c[bold]}%}$_pr_bun_version%{${c[reset]}%}"
 }
