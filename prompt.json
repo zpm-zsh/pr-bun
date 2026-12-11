@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-bun",
+  "name": "Bun",
+  "description": "Bun version, shown inside a project with bun.lock, bun.lockb or bunfig.toml.",
+  "target": "segment",
+  "variable": "pr_bun",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": [
+      "bun"
+    ]
+  },
+  "settings": {
+    "PR_BUN_SYMBOL": {
+      "type": "string",
+      "default": "",
+      "description": "Symbol before the Bun version."
+    }
+  },
+  "variants": [
+    {
+      "id": "version",
+      "description": "Inside a Bun project: symbol and version in yellow.",
+      "when": {
+        "projects": "bun"
+      },
+      "sample": [
+        {
+          "text": "{PR_BUN_SYMBOL} ",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": "1.2.0",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No Bun project files up the tree, or bun is missing.",
+      "sample": []
+    }
+  ]
+}
